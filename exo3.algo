@@ -1,0 +1,66 @@
+programme exo3
+
+type DATE = structure
+    debut
+        jour : 1..12
+        mois : 1..31
+        anne : entier
+    fin
+
+type PERSONNE = structur
+    debut
+        nom : chaine
+        prenom : chaine
+        dateNais : DATE
+    fin
+
+var
+    type FICH_PERS = fichier PERSONNE
+    type TAB_FICH = tableau[1..10] FICH_PERS
+    N : entier
+
+debut
+    Repeter
+        Ecrire("Nombre de personne enregistré ? (entre 1 et 10)")
+        Lire (N)
+    TanQue(N<1 et N>10)
+
+    fonction calculAge (d : entier) entier
+        age = 2025 - d.anne
+    fonction transfert(tab: TAB_FICHS, N: entier) FICH_PERS
+        var
+            myPers : FICH_PERS
+            pers : PERSONNE
+            i : entier
+            age : entier
+            siExiste : entier
+            finchaine : char
+
+        ouvrir(myPers, ecriture)
+        pour i = 1 à = N faire
+            ecrire("Lecture du dichier ", i)
+            ouvrir(tab[i], lecture)
+            TantQue NON FDF(T[i])
+                lire pers depuis T[i]
+
+                age = calculAge(pers.dateNais.anne)
+                finchaine = pers.prenom[Long(pers.prenom)]
+                siExiste = Rang(pers.nom, "ALL")
+
+                si(siExiste == 1) alors
+                    si(finchaine == 'E') alors
+                        si(age > 15 ET age < 45) alors
+                            ecrire(myPers, pers)
+                        FinSi
+                    FinSi
+                FinSi
+            FinTantQue
+            Fermer(T[i])
+        FinPour
+        Fermer(myPers)
+
+        retourner myPers
+    FinFocntion    
+
+
+fin

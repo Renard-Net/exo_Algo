@@ -1,0 +1,64 @@
+Programme LireProduit
+
+type PRODUIT = structur
+debut 
+    quant : reel
+    prix : entier
+    cat, lib, code : chaine
+fin
+
+var 
+    type fichierProduit = fichier PRODUIT
+
+procedure RecFich (f1 : fichierProduit)
+    var
+        prod : PRODUIT
+        tabCat : tableau[1..100] chaine
+        cmptCat : tableau[1..100] entier
+        tot : entier
+        i, j, nbrCat : entier
+        siExiste : booleen
+    debut
+
+    ouvrir(f1, lecture)
+
+    tot = 0
+    nbrCat = 0
+    
+    TantQue NON FDF(f1)
+
+        Lire prod depuis f1
+
+        // Affichage du produit
+        ecrire("Code : ", prod.code)
+        ecrire("Libellé : ", prod.lib)
+        ecrire("Prix : ", prod.prix)
+        ecrire("Quantité : ", prod.quant)
+        ecrire("Catégorie : ", prod.cat)
+
+        siExiste = FAUX
+        Pour i = 1 à nbrCat faire
+            si(tabCat[i] == prod.cat) alors
+                cmptCat[i] = cmptCat[i] + 1
+                siExiste = VRAI
+            FinSi
+        FinPour
+
+        si(siExiste == FAUX) alors
+            nbrCat = nbrCat + 1
+            tabCat[nbrCat] = prod.cat
+            cmptCat[nbrCat] = 1
+        FinSi
+        
+        tot = tot + 1
+
+    FinTantQue
+
+    Fermer(f1)
+
+    Pour i = 1 à nbrCat faire
+        ecrire(tabCat[i], " : ", (cmptCat[i] * 100) / tot, "%")
+    FinPour
+
+finprocedure
+Fin
